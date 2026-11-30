@@ -2,7 +2,7 @@
 
 ## Resume changes go through /voice
 
-Every change to the resume's wording goes through the `/voice` skill before it's committed. That covers `resume/David_Vasandani_CV.yaml` and any tailored copy of it: the summary, role themes and summaries, highlights, and project and open-source entries. It applies to new bullets, edits and one-word fixes alike, whoever asked for the change and wherever the draft came from.
+Every change to the resume's wording goes through the `/voice` skill before it's committed. That covers `resume/public.yaml` and any tailored copy of it: the summary, role themes and summaries, highlights, and project and open-source entries. It applies to new bullets, edits and one-word fixes alike, whoever asked for the change and wherever the draft came from.
 
 1. Write or edit the line.
 2. Run it through `/voice` (in Claude Code, invoke the `voice` skill with the text). Agents without the skill should read `~/.claude/skills/voice/SKILL.md` and follow its process. Its last step asks "what makes this obviously AI generated?"

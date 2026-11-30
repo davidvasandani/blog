@@ -6,7 +6,7 @@ Task: e51fe535-6eff-4934-a141-6f1fb612dbda (Set up RenderCV in the blog)
 Updated: 2026-10-27 (publishing follow-up); 2026-11-02 (page layout, task 0d661c6d-f22a-4c25-9ad3-ce09f436460a)
 
 ## Layout
-The resume source is `resume/David_Vasandani_CV.yaml` (RenderCV 2.8 schema). `resume/requirements.txt` pins `rendercv[full]==2.8`. The `[full]` extra is required for the CLI, the bundled Typst compiler, and fonts. No system TeX or Typst is needed. `scripts/resume.cjs` backs `npm run resume:setup` (creates `resume/.venv`), `npm run resume` and `npm run resume:watch`. It prefers the venv binary, falls back to `rendercv` on PATH, and otherwise exits 1 with setup instructions. Output goes to the gitignored `resume/rendercv_output/` (pdf, png, typ, md, html).
+The resume source is `resume/public.yaml` (RenderCV 2.8 schema). `resume/requirements.txt` pins `rendercv[full]==2.8`. The `[full]` extra is required for the CLI, the bundled Typst compiler, and fonts. No system TeX or Typst is needed. `scripts/resume.cjs` backs `npm run resume:setup` (creates `resume/.venv`), `npm run resume` and `npm run resume:watch`. It prefers the venv binary, falls back to `rendercv` on PATH, and otherwise exits 1 with setup instructions. Output goes to the gitignored `resume/rendercv_output/` (pdf, png, typ, md, html).
 
 ## Boundaries
 - `resume/` is in `.eleventyignore`: its README and RenderCV's generated Markdown would otherwise be published by both Eleventy generators. `tests/resume.test.cjs` fails if any resume file reaches `_site` or `_gemini`.

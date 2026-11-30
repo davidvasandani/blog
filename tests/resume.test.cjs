@@ -15,7 +15,7 @@ test('RenderCV is pinned to an exact release with its CLI extras', () => {
 });
 
 test('resume source targets the pinned schema and names David', () => {
-  const source = read('resume/David_Vasandani_CV.yaml');
+  const source = read('resume/public.yaml');
   // A CMS save drops comments, including this editor hint, so it is optional.
   const schema = source.match(/\$schema=\S+/);
   if (schema) assert.match(schema[0], /refs\/tags\/v2\.8\/schema\.json$/);
@@ -187,7 +187,7 @@ if (!args.includes('--dont-generate-markdown')) fs.writeFileSync('rendercv_outpu
   });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(read(path.join(bin, 'args')).trim(),
-    `render David_Vasandani_CV.yaml --dont-generate-png --design.templates.footer *NAME -- PAGE_NUMBER/TOTAL_PAGES -- Resume version 2.3.4*`);
+    `render public.yaml --dont-generate-png --design.templates.footer *NAME -- PAGE_NUMBER/TOTAL_PAGES -- Resume version 2.3.4*`);
 
   const withoutGit = spawnSync(process.execPath, [wrapper, 'render'], {
     encoding: 'utf8',

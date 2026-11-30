@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Wrapper around the RenderCV CLI (Python). Usage:
 //   node scripts/resume.cjs setup            create resume/.venv and install resume/requirements.txt
-//   node scripts/resume.cjs render [--watch] render resume/David_Vasandani_CV.yaml
+//   node scripts/resume.cjs render [--watch] render resume/public.yaml
 // RESUME_VENV relocates the virtualenv (relative to the repository root). Cloudflare
 // sets it inside node_modules/.cache, which can be cached between builds.
 const { spawnSync } = require('node:child_process');
@@ -14,7 +14,7 @@ const resumeDir = path.join(repoDir, 'resume');
 const venvDir = path.resolve(repoDir, process.env.RESUME_VENV || path.join('resume', '.venv'));
 const binDir = path.join(venvDir, process.platform === 'win32' ? 'Scripts' : 'bin');
 const exe = name => path.join(binDir, process.platform === 'win32' ? `${name}.exe` : name);
-const input = 'David_Vasandani_CV.yaml';
+const input = 'public.yaml';
 
 const run = (cmd, args) => {
   const result = spawnSync(cmd, args, { cwd: resumeDir, stdio: 'inherit' });

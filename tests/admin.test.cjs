@@ -28,7 +28,7 @@ test('CMS backend and content schemas preserve local editing and publishing path
   assert.ok(pages.fields.find(f => f.name === 'permalink'));
 });
 
-const RESUME = 'resume/David_Vasandani_CV.yaml';
+const RESUME = 'resume/public.yaml';
 const resumeFile = () => yaml.load(read('config.yml')).collections.find(c => c.name === 'resume').files[0];
 
 test('Resume collection edits the RenderCV file in place', () => {
