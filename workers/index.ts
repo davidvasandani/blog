@@ -1,3 +1,4 @@
+import { roleResumes } from './role-resumes';
 import { httpServerHandler } from "cloudflare:node";
 import { authorizeEditor } from './siteping-auth';
 export { BlogFeedback } from './siteping';
@@ -11,6 +12,7 @@ const expressHandler = httpServerHandler({ port: 3000 });
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    if (path === '/api/resumes' || path.startsWith('/api/resumes/')) return roleResumes(request, (env as Env & { RESUME_KEY?: string }).RESUME_KEY);
     if (path === '/api/siteping' || path === '/api/siteping/session') {
       const editor = await authorizeEditor(request);
       if (editor instanceof Response) return editor;
