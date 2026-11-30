@@ -33,6 +33,11 @@ const { unstable_dev } = require('wrangler');
       assert.doesNotMatch(text, /Hi, Netflix|resume-target/, path);
     }
     assert.match(await (await worker.fetch('/', { headers: other })).text(), />Welcome </);
+    for (const path of ['/api/resumes', '/api/resumes/netflix', '/api/resumes/charlie-health']) {
+      const denied = await worker.fetch(path, { headers: netflix });
+      assert.equal(denied.status, 401, path);
+      assert.equal(denied.headers.get('cache-control'), 'no-store');
+    }
     const pdf = await worker.fetch('/resume/David_Vasandani_CV.pdf');
     assert.equal(pdf.status, 200);
     assert.match(pdf.headers.get('content-type'), /application\/pdf/);
