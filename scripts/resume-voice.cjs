@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const yaml = require('js-yaml');
 
-const RESUME = 'resume/David_Vasandani_CV.yaml';
+const RESUME = 'resume/public.yaml';
 
 // Word forms from the skill's AI vocabulary, "fancy ways to say is", filler,
 // jargon and plain-word lists. Listed in full rather than as stems so that
