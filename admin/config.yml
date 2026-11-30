@@ -65,7 +65,7 @@ collections:
     files:
       - name: "cv"
         label: "Resume"
-        file: "resume/David_Vasandani_CV.yaml"
+        file: "resume/public.yaml"
         format: "yml"
         fields:
           - label: "CV"

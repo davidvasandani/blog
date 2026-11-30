@@ -2,7 +2,7 @@
 
 Task: 619d-add-resume-to-de (Add Resume to Decap), 2026-11-09.
 
-`/admin/` has a Resume collection (`admin/config.yml`, `name: resume`) that edits `resume/David_Vasandani_CV.yaml` through form fields. User-facing notes are in `resume/README.md#editing-in-the-cms`.
+`/admin/` has a Resume collection (`admin/config.yml`, `name: resume`) that edits `resume/public.yaml` through form fields. User-facing notes are in `resume/README.md#editing-in-the-cms`.
 
 ## How Decap writes YAML
 - Decap 3.17.1 bundles decap-cms-core 3.20.1, whose `formats/yaml.ts` uses the `yaml` package 1.x. `toFile` rebuilds the document from parsed data, so every comment is dropped, strings fold at 80 columns and quoting changes. Top-level keys are sorted by configured field order; nested order follows the data.
