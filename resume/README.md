@@ -1,6 +1,6 @@
 # Resume (RenderCV)
 
-The resume lives in `David_Vasandani_CV.yaml` and is rendered by [RenderCV](https://github.com/rendercv/rendercv) ([docs](https://docs.rendercv.com)).
+The resume lives in `public.yaml` and is rendered by [RenderCV](https://github.com/rendercv/rendercv) ([docs](https://docs.rendercv.com)).
 
 ## Published on the site
 
@@ -93,7 +93,7 @@ stays in the YAML. The CMS theme selector includes `industrialgrid`.
 
 ## Editing in the CMS
 
-`/admin/` has a **Resume** collection next to Post and Page. It edits `David_Vasandani_CV.yaml` in place, with a field for every key the file uses: contact details, the summary, each role with its highlights, projects, skills, and the RenderCV design, locale and settings blocks (collapsed at the bottom). The render output folder isn't in the form, because `scripts/resume.cjs` and the site build only look in `rendercv_output`. Lists can be reordered by dragging.
+`/admin/` has a **Resume** collection next to Post and Page. It edits `public.yaml` in place, with a field for every key the file uses: contact details, the summary, each role with its highlights, projects, skills, and the RenderCV design, locale and settings blocks (collapsed at the bottom). The render output folder isn't in the form, because `scripts/resume.cjs` and the site build only look in `rendercv_output`. Lists can be reordered by dragging.
 
 - Saving creates a draft in the editorial workflow, the same as a post. Publishing it opens a pull request, and CI renders the resume and runs `npm run resume:voice` there. The `/voice` rule above still applies before merge, and so does the `resume/VERSION` bump, which the CMS can't edit.
 - Decap writes the whole file from the form data. Every YAML comment is dropped, long lines are folded at 80 columns and quoting may change, so the first save shows a large diff with the same data. `tests/admin.test.cjs` checks that an unchanged save parses back to the same data. Put notes in this README, not in YAML comments. A CMS save also removes the schema line at the top. To get editor validation back, paste it in again with the tag matching `requirements.txt`:
@@ -124,3 +124,19 @@ resume revision, update the document from the same YAML, check its wording and
 section order, and update this snapshot version. Keep the document ID stable so
 existing links continue to work. Blog visitors need “Anyone with the link”
 Viewer access; editing should remain restricted.
+
+## Role-specific resumes
+
+The public site and CMS use `public.yaml`. The Netflix and Charlie Health versions each have a complete RenderCV YAML and PDF in `roles/`, encrypted together in one JSON file per role. The site uses the existing Decap editor login. Open `/admin/` to sign in, then visit `/resume/` to view or download a role PDF.
+
+The Worker requires the base64 AES-256 key as the Cloudflare secret `RESUME_KEY`. Set the same key in your shell to edit a role. Keep the key in your secret store. Run the following from the blog root with a private working directory outside the repository. Copy the shared theme there before rendering.
+
+```sh
+node scripts/role-resume.mjs edit netflix "$draftdir/netflix.yaml"
+cp -R resume/industrialgrid resume/fonts "$draftdir/"
+# Edit the YAML and run the wording through /voice.
+(cd "$draftdir" && TYPST_FONT_PATHS="$draftdir/fonts" rendercv render netflix.yaml)
+node scripts/role-resume.mjs seal netflix "$draftdir/netflix.yaml" "$draftdir/rendercv_output/David_Vasandani_CV.pdf"
+```
+
+Use `charlie-health` for the other role. Sealing runs the resume voice checker. Commit the encrypted bundle after verifying the rendered PDF.
