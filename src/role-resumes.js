@@ -27,35 +27,56 @@ async function refresh() {
     heading.textContent = 'Role-specific resumes';
     section.append(heading);
     const output = document.createElement('div');
+    output.setAttribute('role', 'status');
+    const actions = document.createElement('div');
+    actions.className = 'role-resume-actions';
+    section.append(actions);
     let selection = 0;
     for (const { id, label } of roles) {
       const button = document.createElement('button');
       button.textContent = 'View ' + label + ' resume';
+      button.title = 'Open ' + label + ' resume in a new window';
       button.onclick = async () => {
         if (!active()) return clear();
+        const viewer = window.open('about:blank', '_blank');
+        if (viewer) {
+          viewer.opener = null;
+          viewer.document.title = label + ' resume';
+          viewer.document.body.textContent = 'Loading resume…';
+        }
         const selected = ++selection;
         output.textContent = 'Loading resume…';
         try {
           const result = await get('/api/resumes/' + encodeURIComponent(id));
           if (!result.ok) throw Error();
           const blob = await result.blob();
-          if (!active() || selected !== selection) return;
+          if (!active() || selected !== selection) {
+            viewer?.close();
+            return;
+          }
           if (previewUrl) URL.revokeObjectURL(previewUrl);
           previewUrl = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = previewUrl;
           link.download = 'David_Vasandani_' + id + '.pdf';
           link.textContent = 'Download ' + label + ' PDF';
-          const frame = document.createElement('iframe');
-          frame.src = previewUrl;
-          frame.title = label + ' resume';
-          frame.style.cssText = 'width:100%;height:75vh;border:0';
-          output.replaceChildren(link, frame);
+          if (viewer && !viewer.closed) {
+            viewer.location.replace(previewUrl);
+            output.replaceChildren(link);
+          } else {
+            const open = document.createElement('a');
+            open.href = previewUrl;
+            open.target = '_blank';
+            open.rel = 'noopener';
+            open.textContent = 'Open ' + label + ' resume';
+            output.replaceChildren(open, ' · ', link);
+          }
         } catch {
+          viewer?.close();
           if (active() && selected === selection) output.textContent = 'Unable to load this resume. Check your sign-in and try again.';
         }
       };
-      section.append(button);
+      actions.append(button);
     }
     section.append(output);
     section.hidden = false;
